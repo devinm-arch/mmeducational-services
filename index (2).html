@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M&amp;M Educational Services — SAT Prep &amp; Private Tutoring</title>
+<meta name="description" content="SAT preparation and one-on-one tutoring in verbal and mathematics. Small classes, personal attention, and a clear path to higher scores." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --evergreen:#15392E;
+    --evergreen-700:#1E4A3B;
+    --evergreen-900:#0E2A21;
+    --brass:#B98A2E;
+    --brass-bright:#C99B3F;
+    --brass-soft:#E7CD8A;
+    --paper:#FAF7F0;
+    --paper-2:#F2ECDF;
+    --card:#FFFFFF;
+    --ink:#1C2622;
+    --muted:#5C6B63;
+    --line:#E1D9C8;
+    --line-dark:#2C5246;
+    --shadow:0 1px 2px rgba(20,40,32,.05), 0 10px 30px -12px rgba(20,40,32,.18);
+    --shadow-lg:0 30px 60px -25px rgba(14,42,33,.45);
+    --radius:14px;
+    --radius-sm:10px;
+    --maxw:1140px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Libre Franklin",system-ui,-apple-system,Segoe UI,sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important; transition:none !important;}
+  }
+
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif; font-weight:500; line-height:1.08; margin:0; letter-spacing:-.01em;}
+  p{margin:0 0 1rem;}
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-size:.72rem; font-weight:600; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--brass); margin:0 0 .9rem; display:inline-flex; align-items:center; gap:.6rem;
+  }
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--brass); display:inline-block;}
+  .section{padding:96px 0;}
+  .section-tight{padding:64px 0;}
+  .lead{font-size:1.18rem; color:var(--muted); max-width:56ch;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+    font-family:"Libre Franklin",sans-serif; font-weight:600; font-size:.98rem;
+    padding:.85rem 1.5rem; border-radius:999px; border:1px solid transparent;
+    cursor:pointer; text-decoration:none; transition:transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+    line-height:1;
+  }
+  .btn-primary{background:var(--brass); color:#241a05; box-shadow:0 8px 22px -10px rgba(185,138,46,.7);}
+  .btn-primary:hover{background:var(--brass-bright); transform:translateY(-1px);}
+  .btn-dark{background:var(--evergreen); color:#F4EFE3;}
+  .btn-dark:hover{background:var(--evergreen-700); transform:translateY(-1px);}
+  .btn-ghost{background:transparent; color:var(--evergreen); border-color:var(--line-dark);}
+  .btn-ghost:hover{background:var(--evergreen); color:#F4EFE3;}
+  .btn[aria-disabled="true"]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none;}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,247,240,.82); backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; height:72px;}
+  .brand{display:flex; align-items:center; gap:.7rem; text-decoration:none;}
+  .brand .crest{width:42px; height:42px; flex:none;}
+  .brand .word{display:flex; flex-direction:column; line-height:1;}
+  .brand .word b{font-family:"Fraunces",serif; font-weight:600; font-size:1.18rem; color:var(--evergreen); letter-spacing:.01em;}
+  .brand .word span{font-size:.6rem; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); margin-top:3px;}
+  .nav-links{display:flex; align-items:center; gap:2rem;}
+  .nav-links a{text-decoration:none; font-weight:500; font-size:.95rem; color:var(--ink); opacity:.8; transition:opacity .15s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{display:flex; align-items:center; gap:1.2rem;}
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .nav-cta .phone-link{display:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative; overflow:hidden; padding:88px 0 84px;}
+  .hero::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(900px 500px at 85% -10%, rgba(185,138,46,.10), transparent 60%);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; position:relative; z-index:2;}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,4rem); color:var(--evergreen); margin-bottom:1.3rem;}
+  .hero h1 em{font-style:italic; color:var(--brass);}
+  .hero .lead{margin-bottom:2rem;}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:.9rem; align-items:center;}
+  .hero-trust{display:flex; gap:1.8rem; margin-top:2.6rem; flex-wrap:wrap;}
+  .hero-trust .item{display:flex; flex-direction:column;}
+  .hero-trust .item b{font-family:"Fraunces",serif; font-size:1.5rem; color:var(--evergreen); font-weight:600;}
+  .hero-trust .item span{font-size:.82rem; color:var(--muted); letter-spacing:.02em;}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* score-curve card */
+  .scorecard{
+    background:var(--evergreen); border-radius:20px; padding:30px 30px 22px; color:#EAF1EC;
+    box-shadow:var(--shadow-lg); position:relative; overflow:hidden;
+  }
+  .scorecard::before{content:""; position:absolute; inset:0; background:radial-gradient(600px 300px at 110% -20%, rgba(185,138,46,.22), transparent 55%);}
+  .scorecard .sc-head{display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:2;}
+  .scorecard .sc-head .lbl{font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--brass-soft);}
+  .scorecard .sc-head .big{font-family:"Fraunces",serif; font-size:2.4rem; font-weight:600; color:#fff; line-height:1; margin-top:.2rem;}
+  .scorecard .sc-head .delta{font-size:.85rem; color:var(--brass-soft);}
+  .scorecard svg.curve{width:100%; height:150px; margin-top:8px; position:relative; z-index:2;}
+  .scorecard .axis{display:flex; justify-content:space-between; font-size:.72rem; color:rgba(234,241,236,.6); letter-spacing:.04em; position:relative; z-index:2;}
+
+  /* ---------- Programs ---------- */
+  .prog-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;}
+  .prog-head h2{font-size:clamp(2rem,3.6vw,2.7rem); color:var(--evergreen); max-width:18ch;}
+  .programs{display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-top:48px;}
+  .pcard{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:30px; display:flex; flex-direction:column; box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .25s ease, border-color .2s ease;
+  }
+  .pcard:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:var(--brass-soft);}
+  .pcard .tag{display:inline-flex; align-items:center; gap:.5rem; align-self:flex-start; font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--evergreen); background:var(--paper-2); border:1px solid var(--line); padding:.32rem .7rem; border-radius:999px;}
+  .pcard .badge-letter{font-family:"Fraunces",serif; font-weight:600; color:var(--brass);}
+  .pcard h3{font-size:1.45rem; margin:1rem 0 .35rem; color:var(--evergreen);}
+  .pcard .sub{color:var(--muted); font-size:.95rem; margin-bottom:1.1rem; min-height:1.4em;}
+  .pcard ul{list-style:none; padding:0; margin:0 0 1.4rem; display:flex; flex-direction:column; gap:.55rem;}
+  .pcard li{font-size:.95rem; color:var(--ink); display:flex; gap:.6rem; align-items:flex-start;}
+  .pcard li svg{flex:none; margin-top:3px;}
+  .pcard .sched-note{font-size:.84rem; color:var(--muted); background:var(--paper-2); border-radius:8px; padding:.65rem .8rem; margin:0 0 1.3rem; line-height:1.5;}
+  .pcard .sched-note b{color:var(--evergreen); font-weight:600;}
+  .price{margin-top:auto; padding-top:1.2rem; border-top:1px solid var(--line); display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
+  .price .amt{font-family:"Fraunces",serif; font-size:2rem; font-weight:600; color:var(--evergreen);}
+  .price .per{font-size:.85rem; color:var(--muted);}
+  .price .total{font-size:.82rem; color:var(--brass); font-weight:600;}
+  .pcard .select-btn{margin-top:1.3rem; width:100%;}
+
+  /* ---------- Register / Form ---------- */
+  .register{background:var(--evergreen); color:#EAF1EC; position:relative; overflow:hidden;}
+  .register::before{content:""; position:absolute; inset:0; background:radial-gradient(700px 420px at 0% 0%, rgba(185,138,46,.14), transparent 55%);}
+  .register .wrap{position:relative; z-index:2;}
+  .register .eyebrow{color:var(--brass-soft);}
+  .register .eyebrow::before{background:var(--brass-soft);}
+  .register h2{font-size:clamp(2rem,3.6vw,2.7rem); color:#fff; max-width:20ch;}
+  .register .lead{color:rgba(234,241,236,.78);}
+
+  .form-card{
+    background:var(--paper); color:var(--ink); border-radius:18px; padding:40px;
+    margin-top:42px; box-shadow:var(--shadow-lg);
+  }
+  fieldset{border:0; padding:0; margin:0 0 34px;}
+  fieldset:last-of-type{margin-bottom:0;}
+  legend{display:flex; align-items:center; gap:.7rem; font-family:"Fraunces",serif; font-size:1.3rem; color:var(--evergreen); font-weight:600; margin-bottom:.4rem; padding:0;}
+  legend .step-dot{width:26px; height:26px; border-radius:50%; background:var(--evergreen); color:#fff; font-family:"Libre Franklin",sans-serif; font-size:.82rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex:none;}
+  .fs-note{color:var(--muted); font-size:.92rem; margin:0 0 1.4rem;}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .field{display:flex; flex-direction:column; gap:.4rem; margin-bottom:18px;}
+  .field.full{grid-column:1 / -1;}
+  label{font-size:.86rem; font-weight:600; color:var(--evergreen); letter-spacing:.01em;}
+  label .opt{font-weight:400; color:var(--muted); letter-spacing:0;}
+  input[type=text], input[type=email], input[type=tel], textarea{
+    font-family:inherit; font-size:1rem; color:var(--ink);
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius-sm);
+    padding:.8rem .9rem; transition:border-color .15s ease, box-shadow .15s ease; width:100%;
+  }
+  textarea{resize:vertical; min-height:120px;}
+  input:focus, textarea:focus, .file-drop:focus-within, .opt-card:focus-within{
+    outline:none; border-color:var(--brass); box-shadow:0 0 0 3px rgba(185,138,46,.22);
+  }
+  input::placeholder, textarea::placeholder{color:#9aa49d;}
+
+  /* file upload */
+  .file-drop{
+    border:1.5px dashed var(--line); background:#fff; border-radius:var(--radius-sm);
+    padding:22px; text-align:center; cursor:pointer; transition:border-color .15s, background .15s;
+    display:flex; flex-direction:column; align-items:center; gap:.5rem;
+  }
+  .file-drop:hover{border-color:var(--brass); background:#fffdf7;}
+  .file-drop input[type=file]{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;}
+  .file-drop .fi-title{font-weight:600; color:var(--evergreen); font-size:.96rem;}
+  .file-drop .fi-sub{font-size:.82rem; color:var(--muted); max-width:40ch;}
+  .file-name{font-size:.88rem; color:var(--brass); font-weight:600; margin-top:.3rem; word-break:break-all;}
+
+  /* option radio cards */
+  .opt-cards{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .opt-card{
+    position:relative; border:1.5px solid var(--line); border-radius:var(--radius-sm);
+    padding:18px 18px 18px 50px; background:#fff; cursor:pointer; transition:border-color .15s, background .15s, box-shadow .15s;
+  }
+  .opt-card:hover{border-color:var(--brass-soft);}
+  .opt-card input{position:absolute; left:18px; top:20px; width:18px; height:18px; accent-color:var(--evergreen); cursor:pointer;}
+  .opt-card .oc-letter{font-family:"Fraunces",serif; font-weight:600; color:var(--brass); font-size:.9rem;}
+  .opt-card .oc-title{font-weight:600; color:var(--evergreen); font-size:1rem; margin:.1rem 0 .15rem;}
+  .opt-card .oc-meta{font-size:.84rem; color:var(--muted);}
+  .opt-card .oc-price{font-weight:700; color:var(--ink); font-size:.92rem; margin-top:.45rem;}
+  .opt-card.checked{border-color:var(--brass); background:#fffdf6; box-shadow:0 0 0 3px rgba(185,138,46,.14);}
+
+  /* payment step */
+  .pay-box{background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius); padding:26px; margin-top:8px;}
+  .pay-row{display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;}
+  .pay-row .summary .ps-label{font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.12em;}
+  .pay-row .summary .ps-amount{font-family:"Fraunces",serif; font-size:1.8rem; font-weight:600; color:var(--evergreen);}
+  .pay-row .summary .ps-desc{font-size:.9rem; color:var(--muted);}
+  .secure-note{display:flex; align-items:center; gap:.5rem; font-size:.82rem; color:var(--muted); margin-top:14px;}
+  .secure-note svg{flex:none;}
+
+  .form-foot{margin-top:30px; display:flex; flex-direction:column; gap:14px;}
+  .form-status{display:none; padding:16px 18px; border-radius:var(--radius-sm); font-size:.95rem; font-weight:500;}
+  .form-status.ok{display:block; background:#E7F1E6; color:#1E4A3B; border:1px solid #B9D8BC;}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:42px;}
+  .contact-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:32px; box-shadow:var(--shadow); display:flex; gap:18px; align-items:flex-start;}
+  .contact-card .ic{width:46px; height:46px; flex:none; border-radius:12px; background:var(--paper-2); display:flex; align-items:center; justify-content:center; color:var(--evergreen);}
+  .contact-card .lbl{font-size:.74rem; text-transform:uppercase; letter-spacing:.16em; color:var(--muted); margin-bottom:.25rem;}
+  .contact-card a{font-family:"Fraunces",serif; font-size:1.3rem; color:var(--evergreen); text-decoration:none; font-weight:600; word-break:break-word;}
+  .contact-card a:hover{color:var(--brass);}
+
+  /* ---------- Footer ---------- */
+  footer.site{background:var(--evergreen-900); color:rgba(234,241,236,.72); padding:46px 0;}
+  .foot-grid{display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;}
+  .foot-brand{display:flex; align-items:center; gap:.7rem;}
+  .foot-brand b{font-family:"Fraunces",serif; color:#fff; font-size:1.1rem; font-weight:600;}
+  .foot-grid a{color:var(--brass-soft); text-decoration:none;}
+  .foot-grid small{font-size:.82rem;}
+
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr; gap:42px;}
+    .programs{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:620px){
+    body{font-size:16px;}
+    .section{padding:70px 0;}
+    .grid-2, .opt-cards{grid-template-columns:1fr;}
+    .form-card{padding:26px 20px;}
+    .hero{padding:60px 0 56px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="M&M Educational Services home">
+      <svg class="crest" viewBox="0 0 100 100" role="img" aria-label="M&M Educational Services crest">
+        <circle cx="50" cy="50" r="47" fill="#15392E"/>
+        <circle cx="50" cy="50" r="41" fill="none" stroke="#B98A2E" stroke-width="1.6"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#B98A2E" stroke-width=".6" opacity=".5"/>
+        <text x="50" y="56" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="27" fill="#E7CD8A" letter-spacing="-1">M&amp;M</text>
+        <path d="M30 70 Q42 66 50 62 T70 52" fill="none" stroke="#B98A2E" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="70" cy="52" r="2.2" fill="#E7CD8A"/>
+      </svg>
+      <span class="word"><b>M&amp;M</b><span>Educational Services</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#programs">Programs</a>
+      <a href="#register">Register</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="phone-link" href="tel:+17863832207" style="text-decoration:none;font-weight:600;color:var(--evergreen);font-size:.92rem;">786-383-2207</a>
+      <a class="btn btn-primary" href="#register">Register</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">SAT Prep &amp; Private Tutoring</span>
+      <h1>Focused SAT preparation, and the <em>scores that follow</em>.</h1>
+      <p class="lead">M&amp;M Educational Services helps students raise their SAT scores through small classes and one-on-one tutoring in verbal and mathematics — structured, patient, and built around how each student learns.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#programs">View programs</a>
+        <a class="btn btn-ghost" href="#register">Register your student</a>
+      </div>
+      <div class="hero-trust">
+        <div class="item"><b>1-on-1 &amp; small group</b><span>Personal attention</span></div>
+        <div class="item"><b>Verbal &amp; math</b><span>Both sections covered</span></div>
+        <div class="item"><b>8-week courses</b><span>A clear, paced plan</span></div>
+      </div>
+    </div>
+
+    <div class="reveal scorecard">
+      <div class="sc-head">
+        <div>
+          <div class="lbl">Goal of every plan</div>
+          <div class="big">Score growth</div>
+          <div class="delta">Diagnostic → targeted practice → results</div>
+        </div>
+      </div>
+      <svg class="curve" viewBox="0 0 360 150" preserveAspectRatio="none" aria-label="Illustration of an SAT score rising over time">
+        <line x1="0" y1="120" x2="360" y2="120" stroke="rgba(234,241,236,.18)" stroke-width="1"/>
+        <line x1="0" y1="70" x2="360" y2="70" stroke="rgba(234,241,236,.10)" stroke-width="1"/>
+        <line x1="0" y1="20" x2="360" y2="20" stroke="rgba(234,241,236,.10)" stroke-width="1"/>
+        <path id="curvePath" d="M8 118 C 80 112, 120 96, 175 78 S 280 36, 352 16"
+              fill="none" stroke="#E7CD8A" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="8" cy="118" r="4.5" fill="#B98A2E"/>
+        <circle cx="175" cy="78" r="4.5" fill="#B98A2E"/>
+        <circle cx="352" cy="16" r="5.5" fill="#fff" stroke="#B98A2E" stroke-width="2"/>
+      </svg>
+      <div class="axis"><span>400</span><span>eight weeks of practice</span><span>1600</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS ============ -->
+<section class="section" id="programs">
+  <div class="wrap">
+    <div class="prog-head reveal">
+      <div>
+        <span class="eyebrow">Programs &amp; pricing</span>
+        <h2>Choose the plan that fits your student.</h2>
+      </div>
+      <p class="lead" style="margin:0;max-width:34ch;">Select a program below and it will carry straight into your registration form.</p>
+    </div>
+
+    <div class="programs">
+      <!-- A -->
+      <div class="pcard reveal">
+        <span class="tag"><span class="badge-letter">A</span> Full SAT Course</span>
+        <h3>8-Week Tue / Thu Course</h3>
+        <p class="sub">Complete verbal &amp; math preparation</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#B98A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Tuesdays &amp; Thursdays, 4:30–6:30 PM</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#B98A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Eight weeks of structured group instruction</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#B98A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Both SAT sections covered in full</li>
+        </ul>
+        <div class="price">
+          <div><span class="amt">$125</span><span class="per"> / week</span></div>
+          <div class="total">$1,000 total</div>
+        </div>
+        <button type="button" class="btn btn-dark select-btn" data-select="A">Select this program</button>
+      </div>
+
+      <!-- B -->
+      <div class="pcard reveal">
+        <span class="tag"><span class="badge-letter">B</span> Verbal Focus Class</span>
+        <h3>8-Week Tuesday Verbal Class</h3>
+        <p class="sub">Single-subject test prep — verbal</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#B98A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Tuesdays, 6:30–7:30 PM, for eight weeks</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#B98A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Focused entirely on the verbal section</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#B98A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> A strong option paired with home math practice</li>
+        </ul>
+        <div class="price">
+          <div><span class="amt">$63</span><span class="per"> / week</span></div>
+          <div class="total">$500 total</div>
+        </div>
+        <button type="button" class="btn btn-dark select-btn" data-select="B">Select this program</button>
+      </div>
+
+      <!-- C -->
+      <div class="pcard reveal">
+        <span class="tag"><span class="badge-letter">C</span> Private Tutoring</span>
+        <h3>Private Verbal Tutoring</h3>
+        <p class="sub">One-on-one, verbal section</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#B98A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Fully individual, one-on-one attention</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#B98A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Built around exactly where your student needs help</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#B98A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Pay per session — book as many as you need</li>
+        </ul>
+        <p class="sched-note"><b>Scheduling:</b> day and time for private tutoring are arranged directly with the tutor and planned together with the parent after you register.</p>
+        <div class="price">
+          <div><span class="amt">$80</span><span class="per"> / session</span></div>
+          <div class="total">Flexible</div>
+        </div>
+        <button type="button" class="btn btn-dark select-btn" data-select="C">Select this program</button>
+      </div>
+
+      <!-- D -->
+      <div class="pcard reveal">
+        <span class="tag"><span class="badge-letter">D</span> Private Tutoring</span>
+        <h3>Private Mathematics Tutoring</h3>
+        <p class="sub">One-on-one, math section</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#B98A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Fully individual, one-on-one attention</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#B98A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Built around exactly where your student needs help</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#B98A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Pay per session — book as many as you need</li>
+        </ul>
+        <p class="sched-note"><b>Scheduling:</b> day and time for private tutoring are arranged directly with the tutor and planned together with the parent after you register.</p>
+        <div class="price">
+          <div><span class="amt">$80</span><span class="per"> / session</span></div>
+          <div class="total">Flexible</div>
+        </div>
+        <button type="button" class="btn btn-dark select-btn" data-select="D">Select this program</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section class="section register" id="register">
+  <div class="wrap">
+    <div class="reveal" style="max-width:60ch;">
+      <span class="eyebrow">Registration</span>
+      <h2>Register your student in a few minutes.</h2>
+      <p class="lead">Tell us about the registering parent and the student, choose a program, and complete payment securely. We'll be in touch to confirm the schedule.</p>
+    </div>
+
+    <!-- NOTE for developer: set action to your form endpoint (e.g. Formspree) to receive submissions + the uploaded SAT file by email. -->
+    <form class="form-card reveal" id="regForm" action="https://YOUR-FORM-ENDPOINT" method="POST" enctype="multipart/form-data" novalidate>
+
+      <!-- PARENT -->
+      <fieldset>
+        <legend><span class="step-dot">1</span> Registering parent</legend>
+        <p class="fs-note">The parent or guardian completing this registration.</p>
+        <div class="field full">
+          <label for="pName">Parent full name</label>
+          <input type="text" id="pName" name="parent_name" placeholder="e.g. Maria Martinez" required autocomplete="name" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="pEmail">Parent email</label>
+            <input type="email" id="pEmail" name="parent_email" placeholder="you@email.com" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="pPhone">Parent phone</label>
+            <input type="tel" id="pPhone" name="parent_phone" placeholder="(786) 000-0000" required autocomplete="tel" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- STUDENT -->
+      <fieldset>
+        <legend><span class="step-dot">2</span> Student</legend>
+        <p class="fs-note">The student who will be attending. Student email and phone are optional.</p>
+        <div class="field full">
+          <label for="sName">Student full name</label>
+          <input type="text" id="sName" name="student_name" placeholder="Student's name" required />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="sEmail">Student email <span class="opt">(optional)</span></label>
+            <input type="email" id="sEmail" name="student_email" placeholder="student@email.com" />
+          </div>
+          <div class="field">
+            <label for="sPhone">Student phone <span class="opt">(optional)</span></label>
+            <input type="tel" id="sPhone" name="student_phone" placeholder="(786) 000-0000" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- SAT SCORES + COMMENTS -->
+      <fieldset>
+        <legend><span class="step-dot">3</span> About your student</legend>
+        <p class="fs-note">Share recent scores and anything that helps us support your child.</p>
+
+        <div class="field full">
+          <label for="satFile">Previous SAT score report <span class="opt">(optional — PDF, JPG, or PNG)</span></label>
+          <label class="file-drop" for="satFile">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7 9m5-5l5 5" stroke="#B98A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20h14" stroke="#B98A2E" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="fi-title">Upload a past score report</span>
+            <span class="fi-sub">PDF, JPG, or PNG — up to 10 MB</span>
+            <input type="file" id="satFile" name="sat_scores" accept=".pdf,.png,.jpg,.jpeg" />
+            <span class="file-name" id="fileName" hidden></span>
+          </label>
+        </div>
+
+        <div class="field full">
+          <label for="comments">Anything we should know?</label>
+          <textarea id="comments" name="comments" placeholder="Learning differences (e.g. ADHD), testing accommodations, goals, a target score, or anything else that helps us support your child."></textarea>
+        </div>
+      </fieldset>
+
+      <!-- PROGRAM SELECTION -->
+      <fieldset>
+        <legend><span class="step-dot">4</span> Choose a program</legend>
+        <p class="fs-note">Pick the plan you'd like to enroll in.</p>
+        <div class="opt-cards" role="radiogroup" aria-label="Program selection">
+          <label class="opt-card" data-opt="A">
+            <input type="radio" name="program" value="A — 8-Week Tue/Thu Course ($1,000)" data-amount="$1,000" data-desc="8-Week Tue/Thu Full SAT Course" data-stripe="https://buy.stripe.com/REPLACE_LINK_A" required />
+            <span class="oc-letter">Option A</span>
+            <span class="oc-title">8-Week Tue/Thu Course</span>
+            <span class="oc-meta">Tue &amp; Thu · 4:30–6:30 PM · full verbal &amp; math</span>
+            <span class="oc-price">$125/week · $1,000 total</span>
+          </label>
+
+          <label class="opt-card" data-opt="B">
+            <input type="radio" name="program" value="B — 8-Week Tuesday Verbal Class ($500)" data-amount="$500" data-desc="8-Week Tuesday Verbal Class" data-stripe="https://buy.stripe.com/REPLACE_LINK_B" />
+            <span class="oc-letter">Option B</span>
+            <span class="oc-title">8-Week Tuesday Verbal Class</span>
+            <span class="oc-meta">Tuesdays · 6:30–7:30 PM · verbal</span>
+            <span class="oc-price">$63/week · $500 total</span>
+          </label>
+
+          <label class="opt-card" data-opt="C">
+            <input type="radio" name="program" value="C — Private Verbal Tutoring ($80/session)" data-amount="$80" data-desc="Private Verbal Tutoring (per session)" data-stripe="https://buy.stripe.com/REPLACE_LINK_C" />
+            <span class="oc-letter">Option C</span>
+            <span class="oc-title">Private Verbal Tutoring</span>
+            <span class="oc-meta">One-on-one · verbal · time arranged with tutor</span>
+            <span class="oc-price">$80 / session</span>
+          </label>
+
+          <label class="opt-card" data-opt="D">
+            <input type="radio" name="program" value="D — Private Mathematics Tutoring ($80/session)" data-amount="$80" data-desc="Private Mathematics Tutoring (per session)" data-stripe="https://buy.stripe.com/REPLACE_LINK_D" />
+            <span class="oc-letter">Option D</span>
+            <span class="oc-title">Private Mathematics Tutoring</span>
+            <span class="oc-meta">One-on-one · math · time arranged with tutor</span>
+            <span class="oc-price">$80 / session</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- PAYMENT -->
+      <fieldset>
+        <legend><span class="step-dot">5</span> Payment</legend>
+        <p class="fs-note">Submit your details first, then complete payment on our secure checkout.</p>
+        <div class="pay-box">
+          <div class="pay-row">
+            <div class="summary">
+              <div class="ps-label">Selected program</div>
+              <div class="ps-amount" id="payAmount">—</div>
+              <div class="ps-desc" id="payDesc">Choose a program above to see your total.</div>
+            </div>
+            <a class="btn btn-primary" id="payBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">Pay by credit card</a>
+          </div>
+          <div class="secure-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 10V8a6 6 0 1112 0v2" stroke="#5C6B63" stroke-width="2" stroke-linecap="round"/><rect x="4" y="10" width="16" height="10" rx="2" stroke="#5C6B63" stroke-width="2"/></svg>
+            Card payments are processed securely by Stripe. We never see or store your card number.
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-foot">
+        <div class="form-status" id="formStatus" role="status"></div>
+        <button type="submit" class="btn btn-dark" style="align-self:flex-start;padding:1rem 2rem;">Submit registration</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section section-tight" id="contact">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;max-width:50ch;margin:0 auto;">
+      <span class="eyebrow" style="justify-content:center;">Get in touch</span>
+      <h2 style="font-size:clamp(1.9rem,3.2vw,2.4rem);color:var(--evergreen);">Questions before you register? We're glad to help.</h2>
+      <p class="lead" style="margin:1rem auto 0;">Reach out any time — we're happy to talk through which program is the right fit for your student.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div>
+          <div class="lbl">Email</div>
+          <a href="mailto:mmeducationalservices@yahoo.com">mmeducationalservices@yahoo.com</a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <div>
+          <div class="lbl">Phone</div>
+          <a href="tel:+17863832207">786-383-2207</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="47" fill="#15392E"/>
+        <circle cx="50" cy="50" r="41" fill="none" stroke="#B98A2E" stroke-width="1.6"/>
+        <text x="50" y="56" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="27" fill="#E7CD8A" letter-spacing="-1">M&amp;M</text>
+      </svg>
+      <b>M&amp;M Educational Services</b>
+    </div>
+    <small>© <span id="year"></span> M&amp;M Educational Services · <a href="mailto:mmeducationalservices@yahoo.com">Email</a> · <a href="tel:+17863832207">786-383-2207</a></small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealEls = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  // Animate hero score curve
+  var path = document.getElementById('curvePath');
+  if (path && !reduce) {
+    var len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    path.style.strokeDashoffset = len;
+    path.style.transition = 'stroke-dashoffset 1.6s ease .25s';
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ path.style.strokeDashoffset = 0; }); });
+  }
+
+  // Program card "Select" -> check matching radio + scroll to form
+  var radios = document.querySelectorAll('input[name="program"]');
+  function syncOptionCards(){
+    document.querySelectorAll('.opt-card').forEach(function(c){
+      var r = c.querySelector('input');
+      c.classList.toggle('checked', r.checked);
+    });
+    updatePayment();
+  }
+  document.querySelectorAll('.select-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute('data-select');
+      radios.forEach(function(r){
+        if (r.closest('.opt-card').getAttribute('data-opt') === val){ r.checked = true; }
+      });
+      syncOptionCards();
+      document.getElementById('register').scrollIntoView({behavior: reduce ? 'auto':'smooth'});
+    });
+  });
+  radios.forEach(function(r){ r.addEventListener('change', syncOptionCards); });
+
+  // Payment summary + Stripe link
+  var payAmount = document.getElementById('payAmount');
+  var payDesc   = document.getElementById('payDesc');
+  var payBtn    = document.getElementById('payBtn');
+  function updatePayment(){
+    var sel = document.querySelector('input[name="program"]:checked');
+    if(!sel){
+      payAmount.textContent = '—';
+      payDesc.textContent = 'Choose a program above to see your total.';
+      payBtn.setAttribute('aria-disabled','true');
+      payBtn.removeAttribute('href');
+      return;
+    }
+    var isSession = sel.getAttribute('data-amount') === '$80';
+    payAmount.textContent = sel.getAttribute('data-amount') + (isSession ? ' / session' : '');
+    payDesc.textContent = sel.getAttribute('data-desc');
+    payBtn.setAttribute('href', sel.getAttribute('data-stripe'));
+    payBtn.setAttribute('aria-disabled','false');
+  }
+
+  payBtn.addEventListener('click', function(e){
+    var sel = document.querySelector('input[name="program"]:checked');
+    if(!sel){ e.preventDefault(); document.querySelector('.opt-cards').scrollIntoView({behavior:reduce?'auto':'smooth'}); return; }
+    if((sel.getAttribute('data-stripe')||'').indexOf('REPLACE_LINK') !== -1){
+      e.preventDefault();
+      alert('Payment link not connected yet.\n\nThe site owner needs to paste this program\'s Stripe payment link into the code (see the data-stripe attribute).');
+    }
+  });
+
+  // File upload name display
+  var fileInput = document.getElementById('satFile');
+  var fileName  = document.getElementById('fileName');
+  fileInput.addEventListener('change', function(){
+    if(fileInput.files.length){
+      fileName.hidden = false;
+      fileName.textContent = '✓ ' + fileInput.files[0].name;
+    } else { fileName.hidden = true; }
+  });
+
+  // Form submit
+  var form = document.getElementById('regForm');
+  var status = document.getElementById('formStatus');
+  form.addEventListener('submit', function(e){
+    if(!form.checkValidity()){
+      e.preventDefault();
+      form.reportValidity();
+      return;
+    }
+    if(!document.querySelector('input[name="program"]:checked')){
+      e.preventDefault();
+      status.className = 'form-status ok';
+      status.style.background = '#FBEAEA'; status.style.color='#7A2A2A'; status.style.borderColor='#E6BCBC';
+      status.textContent = 'Please choose a program in step 4 before submitting.';
+      document.querySelector('.opt-cards').scrollIntoView({behavior:reduce?'auto':'smooth'});
+      return;
+    }
+    if(form.getAttribute('action').indexOf('YOUR-FORM-ENDPOINT') !== -1){
+      e.preventDefault();
+      status.className = 'form-status ok';
+      status.textContent = 'Thank you! Your registration details are ready. Next: complete payment using the secure button in step 5. (To collect submissions for real, connect a form endpoint — see the note in the code.)';
+      status.scrollIntoView({behavior:reduce?'auto':'smooth', block:'center'});
+    }
+  });
+})();
+</script>
+</body>
+</html>
